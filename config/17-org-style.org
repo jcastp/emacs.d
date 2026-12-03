@@ -216,6 +216,13 @@ colours.
 quietened.  A fixed colour would override every theme in the rotation, and lose
 contrast on some of them.
 
+=org-hide= is what makes the leading stars of a heading invisible under
+=org-indent-mode=: Org draws them in it, and the theme is expected to give it
+the background colour.  leuven does not (light grey =#E2E2E2= on white), so
+its headings showed a row of faint stars.  Setting it to the background here
+fixes leuven and any later theme with the same habit; for the others it is
+the colour they already use.
+
 #+begin_src emacs-lisp
   (defun my/org-style--meta-specs ()
     "Face specs for drawers, metadata keywords, properties and tags."
@@ -238,7 +245,9 @@ contrast on some of them.
                       :height ,h :weight normal))))
         (org-ellipsis ((t (:foreground ,dim :background ,bg
                            :underline nil :height 0.9))))
-        (org-link ((t (:inherit link :underline (:color ,dim))))))))
+        (org-link ((t (:inherit link :underline (:color ,dim)))))
+        ;; hidden leading stars: background colour, whatever the theme says
+        (org-hide ((t (:foreground ,bg)))))))
 #+end_src
 
 ** Blocks

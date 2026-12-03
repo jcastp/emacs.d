@@ -231,7 +231,7 @@ Three things about it are load-bearing:
              (reading
               :variable-pitch-family "Literata"
               :variable-pitch-weight normal
-              :variable-pitch-height 123
+              :variable-pitch-height 140
               :italic-family "Literata")
              ;; a different variable-width face for a different view when editing
              (editing

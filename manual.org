@@ -202,7 +202,8 @@ rotation, so pressing it repeatedly walks through all of them. =C-q t t= picks
 any theme by name.
 
 Every theme change also recomputes the current-line colour and the org faces
-(below), so the org look stays consistent across themes.
+(below), so the org look stays consistent across themes.  That includes the
+colour of the hidden heading stars, which leuven would otherwise show.
 
 ** Font presets
 /[15-theme]/
@@ -277,7 +278,10 @@ writing theme) keep their own heading colour.
 ** Defaults worth knowing
 /[40-org]/
 - Every org buffer is indented (=org-indent-mode=): text sits under its heading
-  and only the last star of each heading shows.
+  and only the last star of each heading shows.  The other stars are still
+  there, drawn in the background colour (the =org-hide= face).  =17-org-style=
+  sets that colour from the active theme on every theme change, because some
+  themes get it wrong: leuven drew them light grey, so they showed.
 - New headings get a blank line before them and go /after/ the current subtree.
 - =C-a= / =C-e= on a heading skip the stars, keyword and tags.
 - Editing inside a folded region is refused only when it would be blind (=smart=).
